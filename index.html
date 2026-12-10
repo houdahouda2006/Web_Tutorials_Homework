@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX Live Search</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <h2>Live Search</h2>
+
+    <input type="text" id="search" placeholder="Search here...">
+
+    <div id="results"></div>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#search").keyup(function() {
+
+                var keyword = $(this).val();
+
+                $.ajax({
+                    url: "search.php",
+                    type: "POST",
+                    data: { search: keyword },
+
+                    success: function(response) {
+                        $("#results").html(response);
+                    }
+                });
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
